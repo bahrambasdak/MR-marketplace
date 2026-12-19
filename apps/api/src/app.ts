@@ -1,12 +1,25 @@
-import express, { type Express, type Request, type Response } from 'express';
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
 
-const app: Express = express();
-const port = 3000;
+const app = express();
 
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello World!');
+app.use(helmet());
+
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({
+    status: "success",
+    message: "Marketplace API is running",
+  });
 });
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
-});
+export default app;
